@@ -23,3 +23,7 @@ cargo fmt --check
 ## Component notes
 
 - du(1)-compatible disk usage reporter
+
+## Repository Skill
+
+- Read `.agents/skills/sigmaos-du-maintenance/SKILL.md` before changing code, tests, manifests, or documentation.
