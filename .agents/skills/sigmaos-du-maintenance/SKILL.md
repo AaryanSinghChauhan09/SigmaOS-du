@@ -1,6 +1,6 @@
 ---
 name: sigmaos-du-maintenance
-description: Maintain SigmaOS-du (system): du(1)-compatible disk usage reporter
+description: "Maintain SigmaOS-du (system): du(1)-compatible disk usage reporter"
 ---
 
 # SigmaOS-du Maintenance & Parity Skill
