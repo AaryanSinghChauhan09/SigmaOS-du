@@ -4,7 +4,7 @@ du(1)-compatible disk usage reporter
 
 ## Overview
 
-`SigmaOS-du` is a SigmaOS component repository. It follows the fleet-wide
+`SigmaOS-du` — du(1)-compatible disk usage reporter. It follows the fleet-wide
 engineering principles: single responsibility, fail-fast errors, secure
 defaults, AAA-tested code, and SigmaOS identity only.
 
