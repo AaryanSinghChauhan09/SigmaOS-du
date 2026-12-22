@@ -15,7 +15,7 @@
 
 ## Contract
 
-- Provides:  du
+- Provides:  `du`
 - Depends on:  
 - Interconnect hook: `tools-sigmaos.sh`
 
