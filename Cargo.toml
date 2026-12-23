@@ -6,6 +6,7 @@ rust-version = "1.75"
 authors = ["SigmaOS Contributors"]
 description = "du(1)-compatible disk usage reporter"
 license = "GPL-3.0-or-later"
+repository = "https://github.com/AaryanSinghChauhan09/SigmaOS-du"
 publish = false
 
 [lib]
