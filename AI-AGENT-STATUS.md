@@ -11,7 +11,7 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 - **Implementation:** Rust — 3 source file(s), ~455 LOC + 1 shell script(s), ~4 LOC
 - **Language:** rust · **Maturity:** Implemented
 - **Tests:** `tests/` present · **CI workflows:** 1
-- **Last commit:** chore(cargo): add repository URL to package metadata (2026-12-23)
+- **Last commit:** docs: add Debian/Mint track and R&D section
 - **Working tree:** clean
 
 ## Connection status
@@ -27,7 +27,8 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Declared maturity:** `Implemented`
 - **Test evidence:** cargo test
-- Harden edge cases, extend differential tests against the reference behavior, and wire the component into the ISO image / dependent suites.
+- Signed `.deb` publish into `trixie-sigmaos` overlay
+- Installed-system verification on clean trixie: `apt install sigmaos-du`
 - Agent entry points: `AGENTS.md` (rules), `STATUS.md` (current state + fleet connections), `COMPONENT.toml` (contract), `wiki/` (full docs).
 
 ## AI agent rules for future development
