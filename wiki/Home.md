@@ -10,9 +10,25 @@ defaults, AAA-tested code, and SigmaOS identity only.
 
 ## Component Contract
 
-See `COMPONENT.toml` for the machine-readable contract (`provides`,
-`depends_on`, maturity). See `AGENTS.md` for agent/contributor rules.
+- **Provides:** `du`
+- **Depends on:** (none)
+- **Maturity:** Implemented
+- **Test evidence:** `cargo test`
+- **Next milestone:** Maintained
+
+## CLI Usage
+
+```sh
+cargo run --release -- -h /path
+```
+
+## Maintenance & R&D (Debian-like stability)
+
+- Track Debian `coreutils` stable releases and backport safe du semantics.
+- Maintain a compatibility matrix: every du flag vs. Debian reference behavior.
+- Regression watch: run du differential tests on every Debian point release in CI.
 
 ## See Also
 
 - [SigmaOS](https://github.com/AaryanSinghChauhan09/SigmaOS) — fleet connector and registry
+- [wiki/Home.md](wiki/Home.md) — full component documentation
