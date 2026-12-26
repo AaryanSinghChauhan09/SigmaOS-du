@@ -12,7 +12,7 @@ SigmaOS-du is a SigmaOS component. **Language:** rust · **Tier:** 2 · **Stabil
 
 **License:** GPL-3.0-or-later · **Maturity:** Implemented
 
-**Test evidence:** cargo test
+**Test evidence:** `cargo test`
 
 ## Engineering principles
 
@@ -38,11 +38,19 @@ See `AGENTS.md` and `COMPONENT.toml` for the full contract and agent rules.
 
 **Next milestone:** Maintained
 
+## Debian / Mint track
+
+- Signed `.deb` publish into `trixie-sigmaos` via `SigmaOS-pkgs-deb`
+- Installed-system verification on clean trixie: `apt install sigmaos-du`
+- du output byte-identical to Debian `coreutils` du on trixie
+
+## Maintenance & R&D (Debian-like stability)
+
+- Track Debian `coreutils` stable releases and backport safe du semantics.
+- Maintain a compatibility matrix: every du flag vs. Debian reference behavior.
+- Regression watch: run du differential tests on every Debian point release in CI.
+
 ## See Also
 
 - [Home](Home.md)
 - [SigmaOS connector](https://github.com/AaryanSinghChauhan09/SigmaOS) — fleet registry and hub
-
----
-
-*This page summarizes registry metadata; implementation details are established from the component repository's source, CI, and release evidence.*
