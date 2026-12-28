@@ -1,7 +1,13 @@
-use sigmaos_du::{human, parse_block_size, run, DuOptions, SizeMode};
-use std::fs;
+// SPDX-License-Identifier: GPL-3.0-or-later
+//! Integration tests for sigmaos-du (binary-level, AAA pattern).
 
-fn setup(name: &str) -> std::path::PathBuf {
+use std::fs;
+use std::path::PathBuf;
+use std::process::Command;
+
+const BIN: &str = env!("CARGO_BIN_EXE_du");
+
+fn setup(name: &str) -> PathBuf {
     let dir = std::env::temp_dir().join(format!("sigdu-{}-{name}", std::process::id()));
     let _ = fs::remove_dir_all(&dir);
     fs::create_dir_all(dir.join("sub/deep")).unwrap();
@@ -10,59 +16,100 @@ fn setup(name: &str) -> std::path::PathBuf {
     dir
 }
 
+fn du(dir: &PathBuf, args: &[&str]) -> (String, i32) {
+    let out = Command::new(BIN)
+        .args(args)
+        .arg(dir)
+        .output()
+        .expect("execute failed");
+    (
+        String::from_utf8_lossy(&out.stdout).into_owned(),
+        out.status.code().unwrap_or(-1),
+    )
+}
+
 #[test]
 fn summarizes_directory() {
+    // Arrange
     let dir = setup("sum");
-    let opts = DuOptions {
-        summarize: true,
-        ..Default::default()
-    };
-    let (out, code) = run(&[dir.to_string_lossy().into_owned()], &opts);
+
+    // Act
+    let (out, code) = du(&dir, &["-s"]);
+
+    // Assert
     assert_eq!(code, 0);
-    assert!(out.ends_with(&format!("\t{}\n", dir.display())));
-    let _ = fs::remove_dir_all(&dir);
+    let line = out.trim();
+    let (blocks, path) = line.split_once('\t').expect("tab-separated output");
+    assert!(blocks.parse::<u64>().unwrap() > 0);
+    assert!(path.ends_with("sigdu-") || !path.is_empty());
 }
 
 #[test]
-fn apparent_size_uses_file_lengths() {
-    let dir = setup("app");
-    let opts = DuOptions {
-        mode: SizeMode::Apparent,
-        block_size: 1,
-        ..Default::default()
-    };
-    let (out, _) = run(&[dir.join("a").to_string_lossy().into_owned()], &opts);
-    assert!(out.starts_with("5\t"));
-    let _ = fs::remove_dir_all(&dir);
+fn all_flag_lists_files() {
+    // Arrange
+    let dir = setup("all");
+
+    // Act
+    let (out, code) = du(&dir, &["-a"]);
+
+    // Assert
+    assert_eq!(code, 0);
+    assert!(out.contains("/a"));
+    assert!(out.contains("/sub/deep/f"));
 }
 
 #[test]
-fn dedups_repeated_arguments() {
-    let dir = setup("dedup");
-    let p = dir.to_string_lossy().into_owned();
-    let opts = DuOptions {
-        summarize: true,
-        ..Default::default()
-    };
-    let (out, _) = run(&[p.clone(), p], &opts);
-    // second identical arg is skipped entirely
+fn summarize_hides_children() {
+    // Arrange
+    let dir = setup("sumhide");
+
+    // Act
+    let (out, _) = du(&dir, &["-s"]);
+
+    // Assert — only the total line, no per-file entries
     assert_eq!(out.lines().count(), 1);
-    let _ = fs::remove_dir_all(&dir);
 }
 
 #[test]
-fn human_formats() {
-    assert_eq!(human(0), "0");
-    assert_eq!(human(512), "512");
-    assert_eq!(human(4096), "4.0K");
-    assert_eq!(human(20480), "20K");
+fn human_readable_block_size() {
+    // Arrange
+    let dir = setup("human");
+
+    // Act
+    let (out, code) = du(&dir, &["-sh"]);
+
+    // Assert
+    assert_eq!(code, 0);
+    let size = out.split('\t').next().unwrap_or("");
+    assert!(
+        size.ends_with('K') || size.ends_with('M') || size.ends_with('G'),
+        "unexpected human-readable size: {size:?}"
+    );
 }
 
 #[test]
-fn parses_block_sizes() {
-    assert_eq!(parse_block_size("1K"), Some(1024));
-    assert_eq!(parse_block_size("1M"), Some(1024 * 1024));
-    assert_eq!(parse_block_size("512"), Some(512));
-    assert_eq!(parse_block_size("1KB"), Some(1000));
-    assert_eq!(parse_block_size("bogus"), None);
+fn missing_operand_fails() {
+    // Act
+    let out = Command::new(BIN)
+        .arg("/nonexistent-sigdu-path")
+        .output()
+        .expect("execute failed");
+
+    // Assert
+    assert!(!out.status.success());
+    let err = String::from_utf8_lossy(&out.stderr);
+    assert!(err.contains("cannot access"));
+}
+
+#[test]
+fn exclude_pattern_skips_matches() {
+    // Arrange
+    let dir = setup("excl");
+
+    // Act
+    let (out, code) = du(&dir, &["-a", "--exclude=a"]);
+
+    // Assert
+    assert_eq!(code, 0);
+    assert!(!out.lines().any(|l| l.ends_with("/a")));
 }

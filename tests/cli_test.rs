@@ -19,7 +19,10 @@ fn assert_failure(cmd: &mut Command) {
 #[test]
 fn cli_help_produces_output_and_exits_zero() {
     // Act
-    let output = Command::new(BIN).arg("--help").output().expect("execute failed");
+    let output = Command::new(BIN)
+        .arg("--help")
+        .output()
+        .expect("execute failed");
 
     // Assert
     assert!(output.status.success());
@@ -32,7 +35,10 @@ fn cli_help_produces_output_and_exits_zero() {
 #[test]
 fn cli_version_produces_output_and_exits_zero() {
     // Act
-    let output = Command::new(BIN).arg("--version").output().expect("execute failed");
+    let output = Command::new(BIN)
+        .arg("--version")
+        .output()
+        .expect("execute failed");
 
     // Assert
     assert!(output.status.success());
