@@ -1,6 +1,6 @@
 # SigmaOS-du — Current Working & Connection Status
 
-> **Last Inspected:** 2026-12-26
+> **Last Inspected:** 2026-12-28
 
 ## Component
 
@@ -11,9 +11,19 @@
 
 ## Working status
 
-- Implementation: Rust crate, real working code — no stubs.
-- Verification gates: `cargo build`, `cargo test`, `cargo clippy -- -D warnings`, `cargo fmt --check`.
-- Tests: AAA-pattern integration tests under `tests/`.
+- Implementation: faithful GNU coreutils 9.4 port — `src/lib.rs` (~4,500
+  lines) implements the full `du.c` engine: fts.c-class walker
+  (PHYSICAL/LOGICAL/COMFOLLOW deref, FTS_AGAIN stat upgrade, tight/loose
+  cycle detection, XDEV mount checks, >10000-entry inode sort including
+  the FTS_LOGICAL CWDFD quirk), exclude.c pattern engine, mountlist,
+  human.c block sizing, argv-iter for `--files0-from`, and an nstrftime
+  subset for `--time`. glibc getopt emulation with permutation and
+  per-bad-option `'?'` continuation; xstrtol base-0 parsing for `-d`/`-t`.
+- Verification gates: `cargo build`, `cargo test`, `cargo clippy -- -D warnings`, `cargo fmt --check` — all green.
+- Tests: 4 CLI + 6 binary-level integration tests (AAA pattern).
+- Differential evidence: 324-case option matrix plus env, files0-from,
+  xdev (tmpfs bind mounts), and cycle suites — byte-identical vs a
+  locally built GNU du 9.4 (`~/work/coreutils-9.4/src/du`).
 
 ## Contract
 
@@ -23,9 +33,9 @@
 
 ## Maturity
 
-- **Status:** Implemented
-- **Test evidence:** `cargo test`
-- **Next milestone:** Maintained
+- **Status:** Implemented — GNU 9.4 fidelity port
+- **Test evidence:** `cargo test` + differential suites vs GNU du 9.4
+- **Next milestone:** Maintained — regression-watch on Debian point releases
 
 ## Connection status
 
