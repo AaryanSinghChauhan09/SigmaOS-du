@@ -89,7 +89,7 @@ Section: utils
 Priority: optional
 Depends: libc6
 Description: du(1)-compatible disk usage reporter
- du(1)-compatible disk usage reporter
+ SigmaOS component: du(1)-compatible disk usage reporter
 CTL
 
 PKG_DESC="$(sed -n 's/^Description: //p' "${STAGE}/DEBIAN/control" | head -1)"
