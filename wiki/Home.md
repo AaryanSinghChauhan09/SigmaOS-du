@@ -2,33 +2,64 @@
 
 du(1)-compatible disk usage reporter
 
-## Overview
-
-`SigmaOS-du` — du(1)-compatible disk usage reporter. It follows the fleet-wide
-engineering principles: single responsibility, fail-fast errors, secure
-defaults, AAA-tested code, and SigmaOS identity only.
+**Status:** Implemented · stability `stable` · rust · GPL-3.0-or-later
 
 ## Component Contract
 
 - **Provides:** `du`
-- **Depends on:** (none)
-- **Maturity:** Implemented
+- **Depends on:** none declared
 - **Test evidence:** `cargo test`
 - **Next milestone:** Maintained
 
-## CLI Usage
+## Overview
+
+du(1)-compatible disk usage reporter.
+
+## Features
+
+- Faithful port of GNU coreutils 9.4 `du.c`
+- `-a/--all`, `-c/--total`, `-s/--summarize`, `-h/--human-readable`
+- `--apparent-size`, `-k/--kilobytes`, `-m/--megabytes`, `-B/--block-size`
+- `--exclude`, `--exclude-from`, `-x/--one-file-system`, `-L/--dereference`
+- Depth-limited output with `--max-depth`
+- Deterministic exit codes, `--json` machine-readable output
+- Byte-identical differential contract vs reference implementation
+
+## Build & Test
 
 ```sh
-cargo run --release -- -h /path
+cargo build
+cargo test
+cargo clippy -- -D warnings
+cargo fmt --check
 ```
 
-## Maintenance & R&D (Debian-like stability)
+## Quick start
 
-- Track Debian `coreutils` stable releases and backport safe du semantics.
-- Maintain a compatibility matrix: every du flag vs. Debian reference behavior.
-- Regression watch: run du differential tests on every Debian point release in CI.
+```sh
+cargo build --release
+cargo run --release -- -h /path
+# or install: cargo install --path .
+```
+
+## Debian / Mint Track (Stability & Packaging)
+
+- [ ] Signed `.deb` publish into `trixie-sigmaos` via `SigmaOS-pkgs-deb/scripts/publish-deb.sh`
+- [ ] Installed-system verification on clean trixie: `apt install sigmaos-du`
+
+## License
+
+GPL-3.0-or-later
 
 ## See Also
 
-- [SigmaOS](https://github.com/AaryanSinghChauhan09/SigmaOS) — fleet connector and registry
+- [SigmaOS](https://github.com/AaryanSinghChauhan09/SigmaOS) — fleet connector & registry
+- [SigmaOS-meta](https://github.com/AaryanSinghChauhan09/SigmaOS-meta) — fleet status & agent guide
 - [wiki/Home.md](wiki/Home.md) — full component documentation
+
+## Links
+
+- [Repository](https://github.com/AaryanSinghChauhan09/SigmaOS-du)
+- [README](../README.md) · [AGENTS](../AGENTS.md) · [COMPONENT.toml](../COMPONENT.toml)
+- [SigmaOS Fleet Registry](https://github.com/AaryanSinghChauhan09/SigmaOS)
+- [SigmaOS Documentation](https://github.com/AaryanSinghChauhan09/SigmaOS/wiki)
