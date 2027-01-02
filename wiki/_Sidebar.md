@@ -1,6 +1,7 @@
 ## SigmaOS-du
 
 - [Home](Home.md)
+- [Development-Plan](Development-Plan.md) — SigmaOS-du — Development Plan
 - [du_Wiki](du_Wiki.md) — SigmaOS-du Component Wiki
 - [Regression-matrix](Regression-matrix.md) — SigmaOS-du — Regression Matrix
 
