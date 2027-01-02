@@ -27,10 +27,10 @@ Use this skill whenever modifying `SigmaOS-du` code, tests, manifests, or docume
 
 - **Working State:** Implemented — see STATUS.md
 - **Maturity:** Implemented
-- **Test Evidence:** 5 cargo #[test] cases; see STATUS.md for verification evidence
+- **Test Evidence:** 10 cargo #[test] cases + 324-case differential suite vs GNU du 9.4 (byte-identical); see STATUS.md
 - **Next Milestone:** See STATUS.md §1 and wiki REMAINING_WORK.md backlog
 - **CI Workflows:** see .github/workflows/
-- **Git State:** `main` @ 8497416; uncommitted changes present
+- **Git State:** `main` @ fbdb4cc — GNU 9.4 fidelity port landed
 
 ## 3. Rules & Guidelines
 
